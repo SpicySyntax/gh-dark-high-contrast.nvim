@@ -1,0 +1,247 @@
+-- GitHub Dark High Contrast colorscheme for Neovim
+-- Colors sourced from Ghostty's GitHub Dark High Contrast theme
+
+vim.cmd("hi clear")
+if vim.fn.exists("syntax_on") == 1 then
+  vim.cmd("syntax reset")
+end
+
+vim.g.colors_name = "github-dark-high-contrast"
+vim.opt.termguicolors = true
+
+local c = {
+  bg         = "#0a0c10",
+  bg1        = "#161b22",
+  bg2        = "#21262d",
+  bg3        = "#30363d",
+  fg         = "#f0f3f6",
+  fg_muted   = "#9ea7b3",
+  fg_subtle  = "#7a828e",
+  red        = "#ff9492",
+  red_br     = "#ffb1af",
+  green      = "#26cd4d",
+  green_br   = "#4ae168",
+  yellow     = "#f0b72f",
+  yellow_br  = "#f7c843",
+  blue       = "#71b7ff",
+  blue_br    = "#91cbff",
+  purple     = "#cb9eff",
+  purple_br  = "#dbb7ff",
+  cyan       = "#39c5cf",
+  cyan_br    = "#56d4dd",
+  white      = "#d9dee3",
+  cursor     = "#71b7ff",
+  sel_bg     = "#264f78",
+  sel_fg     = "#f0f3f6",
+}
+
+local function hi(group, opts)
+  vim.api.nvim_set_hl(0, group, opts)
+end
+
+-- ── Editor ────────────────────────────────────────────────────────────────────
+hi("Normal",           { fg = c.fg,       bg = c.bg })
+hi("NormalFloat",      { fg = c.fg,       bg = c.bg1 })
+hi("NormalNC",         { fg = c.fg,       bg = c.bg })
+hi("ColorColumn",      { bg = c.bg1 })
+hi("Conceal",          { fg = c.fg_subtle })
+hi("Cursor",           { fg = c.bg,       bg = c.cursor })
+hi("CursorIM",         { fg = c.bg,       bg = c.cursor })
+hi("CursorColumn",     { bg = c.bg1 })
+hi("CursorLine",       { bg = c.bg1 })
+hi("CursorLineNr",     { fg = c.fg,       bold = true })
+hi("LineNr",           { fg = c.fg_subtle })
+hi("Directory",        { fg = c.blue })
+hi("EndOfBuffer",      { fg = c.bg })
+hi("ErrorMsg",         { fg = c.red,      bold = true })
+hi("VertSplit",        { fg = c.bg3 })
+hi("WinSeparator",     { fg = c.bg3 })
+hi("Folded",           { fg = c.fg_muted, bg = c.bg2 })
+hi("FoldColumn",       { fg = c.fg_subtle, bg = c.bg })
+hi("SignColumn",       { fg = c.fg_subtle, bg = c.bg })
+hi("IncSearch",        { fg = c.bg,       bg = c.yellow })
+hi("Substitute",       { fg = c.bg,       bg = c.red })
+hi("MatchParen",       { fg = c.fg,       bg = c.bg3,   bold = true })
+hi("ModeMsg",          { fg = c.fg_muted })
+hi("MoreMsg",          { fg = c.blue })
+hi("MsgArea",          { fg = c.fg })
+hi("NonText",          { fg = c.bg3 })
+hi("Pmenu",            { fg = c.fg,       bg = c.bg1 })
+hi("PmenuSel",         { fg = c.fg,       bg = c.bg3,   bold = true })
+hi("PmenuSbar",        { bg = c.bg2 })
+hi("PmenuThumb",       { bg = c.fg_subtle })
+hi("Question",         { fg = c.blue })
+hi("QuickFixLine",     { bg = c.bg2 })
+hi("Search",           { fg = c.bg,       bg = c.yellow_br })
+hi("SpecialKey",       { fg = c.bg3 })
+hi("SpellBad",         { sp = c.red,      undercurl = true })
+hi("SpellCap",         { sp = c.yellow,   undercurl = true })
+hi("SpellLocal",       { sp = c.cyan,     undercurl = true })
+hi("SpellRare",        { sp = c.purple,   undercurl = true })
+hi("StatusLine",       { fg = c.fg,       bg = c.bg1 })
+hi("StatusLineNC",     { fg = c.fg_muted, bg = c.bg1 })
+hi("TabLine",          { fg = c.fg_muted, bg = c.bg1 })
+hi("TabLineFill",      { bg = c.bg1 })
+hi("TabLineSel",       { fg = c.fg,       bg = c.bg,    bold = true })
+hi("Title",            { fg = c.blue,     bold = true })
+hi("Visual",           { fg = c.sel_fg,   bg = c.sel_bg })
+hi("VisualNOS",        { fg = c.sel_fg,   bg = c.sel_bg })
+hi("WarningMsg",       { fg = c.yellow })
+hi("Whitespace",       { fg = c.bg3 })
+hi("WildMenu",         { fg = c.fg,       bg = c.bg3 })
+hi("WinBar",           { fg = c.fg,       bg = c.bg })
+hi("WinBarNC",         { fg = c.fg_muted, bg = c.bg })
+
+-- ── Syntax ────────────────────────────────────────────────────────────────────
+hi("Comment",          { fg = c.fg_muted, italic = true })
+hi("Constant",         { fg = c.purple_br })
+hi("String",           { fg = c.blue_br })
+hi("Character",        { fg = c.blue_br })
+hi("Number",           { fg = c.green_br })
+hi("Boolean",          { fg = c.purple_br })
+hi("Float",            { fg = c.green_br })
+hi("Identifier",       { fg = c.fg })
+hi("Function",         { fg = c.blue })
+hi("Statement",        { fg = c.red })
+hi("Conditional",      { fg = c.red })
+hi("Repeat",           { fg = c.red })
+hi("Label",            { fg = c.red })
+hi("Operator",         { fg = c.fg })
+hi("Keyword",          { fg = c.red })
+hi("Exception",        { fg = c.red })
+hi("PreProc",          { fg = c.cyan })
+hi("Include",          { fg = c.red })
+hi("Define",           { fg = c.red })
+hi("Macro",            { fg = c.cyan })
+hi("PreCondit",        { fg = c.red })
+hi("Type",             { fg = c.yellow })
+hi("StorageClass",     { fg = c.red })
+hi("Structure",        { fg = c.yellow })
+hi("Typedef",          { fg = c.yellow })
+hi("Special",          { fg = c.cyan_br })
+hi("SpecialChar",      { fg = c.cyan_br })
+hi("Tag",              { fg = c.cyan_br })
+hi("Delimiter",        { fg = c.fg })
+hi("SpecialComment",   { fg = c.fg_muted, italic = true })
+hi("Debug",            { fg = c.red })
+hi("Underlined",       { underline = true })
+hi("Ignore",           { fg = c.fg_subtle })
+hi("Error",            { fg = c.red,      bold = true })
+hi("Todo",             { fg = c.yellow,   bold = true })
+
+-- ── Tree-sitter ───────────────────────────────────────────────────────────────
+hi("@comment",                  { link = "Comment" })
+hi("@comment.documentation",    { fg = c.fg_muted, italic = true })
+hi("@keyword",                  { link = "Keyword" })
+hi("@keyword.function",         { fg = c.red })
+hi("@keyword.operator",         { fg = c.red })
+hi("@keyword.return",           { fg = c.red })
+hi("@keyword.import",           { fg = c.red })
+hi("@keyword.modifier",         { fg = c.red })
+hi("@conditional",              { link = "Conditional" })
+hi("@repeat",                   { link = "Repeat" })
+hi("@operator",                 { fg = c.fg })
+hi("@punctuation.bracket",      { fg = c.fg_muted })
+hi("@punctuation.delimiter",    { fg = c.fg_muted })
+hi("@punctuation.special",      { fg = c.cyan })
+hi("@string",                   { link = "String" })
+hi("@string.escape",            { fg = c.cyan_br })
+hi("@string.special",           { fg = c.cyan_br })
+hi("@string.regex",             { fg = c.cyan_br })
+hi("@character",                { link = "Character" })
+hi("@number",                   { link = "Number" })
+hi("@float",                    { link = "Float" })
+hi("@boolean",                  { link = "Boolean" })
+hi("@constant",                 { link = "Constant" })
+hi("@constant.builtin",         { fg = c.purple_br })
+hi("@constant.macro",           { fg = c.cyan })
+hi("@define",                   { link = "Define" })
+hi("@macro",                    { link = "Macro" })
+hi("@function",                 { link = "Function" })
+hi("@function.builtin",         { fg = c.blue })
+hi("@function.call",            { fg = c.blue })
+hi("@function.macro",           { fg = c.cyan })
+hi("@method",                   { fg = c.blue })
+hi("@method.call",              { fg = c.blue })
+hi("@field",                    { fg = c.fg })
+hi("@property",                 { fg = c.fg })
+hi("@parameter",                { fg = c.fg })
+hi("@variable",                 { fg = c.fg })
+hi("@variable.builtin",         { fg = c.red })
+hi("@namespace",                { fg = c.fg })
+hi("@type",                     { link = "Type" })
+hi("@type.builtin",             { fg = c.yellow })
+hi("@type.definition",          { fg = c.yellow })
+hi("@type.qualifier",           { fg = c.red })
+hi("@label",                    { fg = c.cyan_br })
+hi("@include",                  { link = "Include" })
+hi("@exception",                { link = "Exception" })
+hi("@tag",                      { fg = c.cyan })
+hi("@tag.attribute",            { fg = c.yellow })
+hi("@tag.delimiter",            { fg = c.fg_muted })
+hi("@preproc",                  { fg = c.cyan })
+hi("@storageclass",             { fg = c.red })
+hi("@attribute",                { fg = c.yellow })
+hi("@constructor",              { fg = c.yellow })
+hi("@text",                     { fg = c.fg })
+hi("@text.strong",              { bold = true })
+hi("@text.emphasis",            { italic = true })
+hi("@text.underline",           { underline = true })
+hi("@text.strike",              { strikethrough = true })
+hi("@text.title",               { fg = c.blue,   bold = true })
+hi("@text.uri",                 { fg = c.blue_br, underline = true })
+hi("@text.todo",                { fg = c.yellow, bold = true })
+hi("@text.note",                { fg = c.blue })
+hi("@text.warning",             { fg = c.yellow })
+hi("@text.danger",              { fg = c.red })
+hi("@text.diff.add",            { fg = c.green })
+hi("@text.diff.delete",         { fg = c.red })
+
+-- ── LSP semantic tokens ───────────────────────────────────────────────────────
+hi("@lsp.type.class",           { fg = c.yellow })
+hi("@lsp.type.comment",         { link = "Comment" })
+hi("@lsp.type.decorator",       { fg = c.yellow })
+hi("@lsp.type.enum",            { fg = c.yellow })
+hi("@lsp.type.enumMember",      { fg = c.purple_br })
+hi("@lsp.type.function",        { link = "Function" })
+hi("@lsp.type.interface",       { fg = c.cyan_br })
+hi("@lsp.type.keyword",         { link = "Keyword" })
+hi("@lsp.type.macro",           { fg = c.cyan })
+hi("@lsp.type.method",          { fg = c.blue })
+hi("@lsp.type.namespace",       { fg = c.fg })
+hi("@lsp.type.number",          { link = "Number" })
+hi("@lsp.type.operator",        { fg = c.fg })
+hi("@lsp.type.parameter",       { fg = c.fg })
+hi("@lsp.type.property",        { fg = c.fg })
+hi("@lsp.type.string",          { link = "String" })
+hi("@lsp.type.struct",          { fg = c.yellow })
+hi("@lsp.type.type",            { link = "Type" })
+hi("@lsp.type.typeParameter",   { fg = c.yellow })
+hi("@lsp.type.variable",        { fg = c.fg })
+
+-- ── Diagnostics ───────────────────────────────────────────────────────────────
+hi("DiagnosticError",              { fg = c.red })
+hi("DiagnosticWarn",               { fg = c.yellow })
+hi("DiagnosticInfo",               { fg = c.blue })
+hi("DiagnosticHint",               { fg = c.purple })
+hi("DiagnosticOk",                 { fg = c.green })
+hi("DiagnosticUnderlineError",     { sp = c.red,    undercurl = true })
+hi("DiagnosticUnderlineWarn",      { sp = c.yellow, undercurl = true })
+hi("DiagnosticUnderlineInfo",      { sp = c.blue,   undercurl = true })
+hi("DiagnosticUnderlineHint",      { sp = c.purple, undercurl = true })
+hi("DiagnosticVirtualTextError",   { fg = c.red,    bg = c.bg1 })
+hi("DiagnosticVirtualTextWarn",    { fg = c.yellow, bg = c.bg1 })
+hi("DiagnosticVirtualTextInfo",    { fg = c.blue,   bg = c.bg1 })
+hi("DiagnosticVirtualTextHint",    { fg = c.purple, bg = c.bg1 })
+hi("DiagnosticSignError",          { fg = c.red })
+hi("DiagnosticSignWarn",           { fg = c.yellow })
+hi("DiagnosticSignInfo",           { fg = c.blue })
+hi("DiagnosticSignHint",           { fg = c.purple })
+
+-- ── Git ───────────────────────────────────────────────────────────────────────
+hi("diffAdded",      { fg = c.green })
+hi("diffRemoved",    { fg = c.red })
+hi("diffChanged",    { fg = c.blue })
+hi("GitSignsAdd",    { fg = c.green })
+hi("GitSignsChange", { fg = c.yellow })
+hi("GitSignsDelete", { fg = c.red })
